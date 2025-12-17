@@ -1,0 +1,46 @@
+networks:
+  backend:
+
+services:
+  nginx:
+    build: ./nginx
+    image: nginx:latest
+    container_name: nginx
+    ports:
+      - "80:80"
+    networks:
+      - backend
+    
+    depends_on:
+      - get
+      - post
+      - put
+      - delete
+
+  get:
+    build: ./get
+    image: get:latest
+    container_name: get
+    networks:
+      - backend
+
+  post:
+    build: ./post
+    image: post:latest
+    container_name: post
+    networks:
+      - backend
+
+  put:
+    build: ./put
+    image: put:latest
+    container_name: put
+    networks:
+      - backend
+  
+  delete:
+    build: ./delete
+    image: delete:latest
+    container_name: delete
+    networks:
+      - backend
